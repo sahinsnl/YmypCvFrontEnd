@@ -9,6 +9,8 @@ import { SocialAccountContextProvider } from './contexts/SocialAccountContext.js
 import { ExperienceContextProvider } from './contexts/ExperienceContext.jsx'
 import { EducationContextProvider } from './contexts/EducationContext.jsx'
 import { SkillContextProvider } from './contexts/SkillContext.jsx'
+import { InterestContextProvider } from './contexts/InterestContext.jsx'
+import { AwardContextProvider } from './contexts/AwardContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -19,7 +21,11 @@ createRoot(document.getElementById('root')).render(
             <ExperienceContextProvider>
               <EducationContextProvider>
                 <SkillContextProvider>
-                  <App />
+                  <InterestContextProvider>
+                    <AwardContextProvider>
+                      <App />
+                    </AwardContextProvider>
+                  </InterestContextProvider>
                 </SkillContextProvider>
               </EducationContextProvider>
             </ExperienceContextProvider>
